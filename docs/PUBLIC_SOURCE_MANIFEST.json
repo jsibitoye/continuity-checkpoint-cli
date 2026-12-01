@@ -377,7 +377,15 @@
       "changed_for_public_preview": false
     }
   ],
-  "new_files": [
+  "excluded_categories": [
+    "Private Git ancestry and branches",
+    "Conversation and support records",
+    "Operational stores, keys and backups",
+    "Historical evidence from other source revisions"
+  ],
+  "verification": "Fresh public CI and its source hash inventory determine acceptance of the assembled tree.",
+  "scope": "Initial public-source-001 export inventory. Later additions are covered by each exact commit's complete CI source-hash inventory.",
+  "initial_export_new_files": [
     "AGENTS.md",
     "CONTINUATION_STATE.json",
     "CONTINUE_HERE.md",
@@ -387,12 +395,5 @@
     "docs/PUBLIC_SOURCE_MANIFEST.json",
     "docs/RELEASE_PROCESS.md",
     "docs/SESSION_ADAPTER.md"
-  ],
-  "excluded_categories": [
-    "Private Git ancestry and branches",
-    "Conversation and support records",
-    "Operational stores, keys and backups",
-    "Historical evidence from other source revisions"
-  ],
-  "verification": "Fresh public CI and its source hash inventory determine acceptance of the assembled tree."
+  ]
 }

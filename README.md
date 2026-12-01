@@ -139,6 +139,7 @@ the protected application's correctness.
 - [Session adapter](docs/SESSION_ADAPTER.md)
 - [Acceptance gates](docs/PRIMARY_PRODUCTION_GATES.md)
 - [Release process](docs/RELEASE_PROCESS.md)
+- [Independent scheduler pilot](examples/pilots/heuristic_scheduler/README.md)
 - [Continuation instructions](CONTINUE_HERE.md)
 
 Only evidence tied to an exact public source commit and artifact establishes a

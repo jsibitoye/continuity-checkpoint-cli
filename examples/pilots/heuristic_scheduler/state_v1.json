@@ -1,0 +1,24 @@
+{
+  "goal": "Preserve two versions of an isolated copy of the pinned public task scheduler and its current requirements.",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Preserve deterministic valid-input scheduling: include each task once, respect capacity and conflicts, and leave inputs unchanged.",
+      "status": "active",
+      "superseded_by": null
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "Work only on the six pinned public source files in a disposable copy; do not change the original repository or copy its Git history."
+    }
+  ],
+  "next_steps": [
+    "Record the requirement to reject oversized tasks before implementing the isolated capacity guard."
+  ],
+  "unknowns": [
+    "The baseline permits a task longer than bin capacity; baseline acceptance characterizes that known limit.",
+    "This pilot does not qualify all scheduler inputs, real user adoption, production operation, or an actual ChatGPT workspace loss."
+  ]
+}

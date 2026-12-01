@@ -28,3 +28,17 @@ the preview tag only after its required checks pass.
 Keep private material out of this repository and its CI artifacts. Follow
 docs/PRIMARY_PRODUCTION_GATES.md. Do not infer unattended service qualification,
 hosted ChatGPT recovery or independent key custody from local mechanism tests.
+
+## Saved source batch
+
+Batch `public-source-001` is saved at
+`1d2a039bb475b177d7aa3a80f53abf5c2d166e8b`.
+Its three Python jobs and separate synthetic recovery job passed in
+[run46666645976](https://github.com/jsibitoye/continuity-checkpoint-cli/actions/runs/46666645976).
+See [the batch receipt](docs/evidence/PUBLIC_SOURCE_001.json).
+
+The next batch adds the independently existing scheduler pilot and strict public
+asset assembly/publication. Its actual execution remains to be verified. The
+release publisher checks the preview tag and exact source before uploads and
+again before recording confirmation. It refuses asset replacement and uncertain
+rerun publication.

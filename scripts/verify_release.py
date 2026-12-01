@@ -98,7 +98,7 @@ class ReleaseGate:
         }
         if self.report["remote_ci_executed"]:
             self.report["github_actions"] = {key: os.environ.get(key) for key in
-                                             ("GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_SHA")}
+                                             ("GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_SHA")}
         self.env = safe_environment()
 
     def require(self, name, condition, detail=None):
@@ -505,8 +505,18 @@ class ReleaseGate:
         write_json(self.output / "command_results.json", commands)
         self.report["command_log"] = "command_results.json"
         write_json(self.output / "release_results.json", self.report)
-        print(json.dumps({"passed": self.report["passed"], "checks": len(self.report["tests"]),
-                          "report": str(self.output / "release_results.json")}))
+        summary = {"passed": self.report["passed"], "version": self.report.get("version"),
+                   "release_checks": len(self.report["tests"]), "wheel": self.report.get("wheel"),
+                   "source_identity": self.report.get("github_actions"),
+                   "source_suite": next((check.get("detail") for check in self.report["tests"]
+                                         if check["name"] == "source_contract_and_fault_suite"), None),
+                   "bridge": next((check.get("detail") for check in self.report["tests"]
+                                   if check["name"] == "authenticated_bridge_contract_and_interruption_suite"), None),
+                   "failed_checks": [check["name"] for check in self.report["tests"] if not check["passed"]]}
+        if "error" in self.report:
+            summary["error"] = {"type": self.report["error"]["type"],
+                                "message": self.report["error"]["message"][:1000]}
+        print("PUBLIC_RELEASE_GATE " + json.dumps(summary, sort_keys=True))
 
 
 def main():

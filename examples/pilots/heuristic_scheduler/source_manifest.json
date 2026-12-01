@@ -1,0 +1,46 @@
+{
+  "format_version": 1,
+  "repository": "jsibitoye/HeursticBinPackaging",
+  "commit": "98c781f1b579b3606be784b69e817a36c9b22270",
+  "tree": "71395699e83b74f2e284d714a7348774b224d91a",
+  "selection_scope": "Six existing public Python source files only; excludes tracked bytecode and all Git history.",
+  "reuse_notice": "The source remains a separately owned upstream project. This pilot does not grant a new license to it.",
+  "files": [
+    {
+      "path": "can_place_MLA_task.py",
+      "git_blob": "2ea064ef66f5d206c4c929ee2c1ffdbe6399e070",
+      "bytes": 592,
+      "git_mode": "100644"
+    },
+    {
+      "path": "conflict_MLA_table.py",
+      "git_blob": "81911b5cb694d60bdbea44cfb5a1d258a49f1d46",
+      "bytes": 1304,
+      "git_mode": "100644"
+    },
+    {
+      "path": "main_MLA_Tasks.py",
+      "git_blob": "0931b173a7a0054ac0e2fffc2de86cfe9e0a98d8",
+      "bytes": 1466,
+      "git_mode": "100644"
+    },
+    {
+      "path": "print_Generated_conflicts.py",
+      "git_blob": "b6c1aad5beee6ae69cb5f1706133c56fc5bd5c52",
+      "bytes": 701,
+      "git_mode": "100644"
+    },
+    {
+      "path": "schedule_MLA_measurment_taks.py",
+      "git_blob": "183cbc3824ee25d6fd087fad5ea821597ff1f074",
+      "bytes": 925,
+      "git_mode": "100644"
+    },
+    {
+      "path": "task_MLA_Table.py",
+      "git_blob": "6aa670dc844d197bcaecc7a86563e29cf87a5126",
+      "bytes": 599,
+      "git_mode": "100644"
+    }
+  ]
+}

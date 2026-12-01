@@ -2,6 +2,9 @@ name: Release verification
 
 on:
   push:
+    branches: ["**"]
+  release:
+    types: [published]
   pull_request:
   workflow_dispatch:
 
@@ -9,8 +12,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'release' }}
 
 jobs:
   verify:
@@ -62,7 +65,7 @@ jobs:
           name: cross-host-fixture-${{ github.run_attempt }}
           path: ${{ runner.temp }}/cross-host-fixture/
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 1
       - name: Transfer the disposable fixture key separately
         if: matrix.python-version == '3.12'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -70,7 +73,7 @@ jobs:
           name: cross-host-synthetic-key-${{ github.run_attempt }}
           path: ${{ runner.temp }}/cross-host-synthetic-key/synthetic-fixture-key.bin
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 1
       - name: Preserve the exact checked-out Git history
         if: ${{ always() && steps.checkout.outcome == 'success' }}
         shell: bash
@@ -87,7 +90,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: release-qa-python-${{ matrix.python-version }}
+          name: release-qa-python-${{ matrix.python-version }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/release-qa/
           if-no-files-found: warn
           retention-days: 30
@@ -140,5 +143,225 @@ jobs:
         with:
           name: cross-host-recovery-report-${{ github.run_attempt }}
           path: ${{ runner.temp }}/cross-host-recovery-results/*_report.json
+          if-no-files-found: warn
+          retention-days: 30
+
+  pilot-producer:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the exact pilot harness
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Retrieve this attempt's verified wheel
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-qa-python-3.12-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pilot-wheel
+          digest-mismatch: error
+      - name: Verify wheel identity before installation
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          directory = Path(os.environ["RUNNER_TEMP"]) / "pilot-wheel"
+          report = json.loads((directory / "release_results.json").read_text())
+          assert report["passed"] is True and report["complete_release_gate"] is True
+          identity = report["github_actions"]
+          for key in ("GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_SHA"):
+              assert str(identity[key]) == os.environ[key], key
+          wheels = list(directory.glob("*.whl"))
+          assert len(wheels) == 1
+          wheel = wheels[0]
+          assert wheel.name == report["wheel"]["filename"]
+          assert wheel.stat().st_size == report["wheel"]["bytes"]
+          assert hashlib.sha256(wheel.read_bytes()).hexdigest() == report["wheel"]["sha256"]
+          print(json.dumps({"verified_wheel": report["wheel"], "source": identity}, sort_keys=True))
+          PY
+      - name: Prepare the independent project pilot with the installed wheel
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/pilot-producer-venv"
+          "$RUNNER_TEMP/pilot-producer-venv/bin/python" -m pip install --disable-pip-version-check "cryptography==50.0.0"
+          wheels=("$RUNNER_TEMP"/pilot-wheel/*.whl)
+          test "${#wheels[@]}" = 1
+          "$RUNNER_TEMP/pilot-producer-venv/bin/python" -m pip install --no-index --no-deps "${wheels[0]}"
+          "$RUNNER_TEMP/pilot-producer-venv/bin/python" -I -B scripts/independent_project_pilot.py prepare \
+            --assets-dir examples/pilots/heuristic_scheduler \
+            --wheel "${wheels[0]}" \
+            --output "$RUNNER_TEMP/independent-pilot-transfer" \
+            --key-output "$RUNNER_TEMP/independent-pilot-key" \
+            --commit "$GITHUB_SHA"
+      - name: Transfer the disposable public-source pilot backup
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: independent-project-pilot-transfer-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/independent-pilot-transfer/
+          if-no-files-found: error
+          retention-days: 1
+      - name: Transfer the disposable pilot key separately
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: independent-project-pilot-key-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/independent-pilot-key/pilot-disposable-key.bin
+          if-no-files-found: error
+          retention-days: 1
+      - name: Preserve normalized pilot preparation evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: independent-project-pilot-producer-report-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/independent-pilot-transfer/pilot_producer_report.json
+            ${{ runner.temp }}/independent-pilot-transfer/pilot_failure_report.json
+          if-no-files-found: warn
+          retention-days: 30
+
+  pilot-recovery:
+    needs: pilot-producer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # No checkout of either project. Only exact transferred pilot inputs are used.
+      - name: Install Python on the independent recovery runner
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Retrieve this attempt's pilot transfer
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: independent-project-pilot-transfer-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/independent-pilot-input
+          digest-mismatch: error
+      - name: Retrieve the separately held disposable key
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: independent-project-pilot-key-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/independent-pilot-key-input
+          digest-mismatch: error
+      - name: Verify transferred inputs and install the exact wheel
+        working-directory: ${{ runner.temp }}/independent-pilot-input
+        shell: bash
+        run: |
+          sha256sum --check SHA256SUMS.txt
+          python -m venv "$RUNNER_TEMP/pilot-consumer-venv"
+          "$RUNNER_TEMP/pilot-consumer-venv/bin/python" -m pip install --disable-pip-version-check "cryptography==50.0.0"
+          wheels=("$RUNNER_TEMP"/independent-pilot-input/*.whl)
+          test "${#wheels[@]}" = 1
+          "$RUNNER_TEMP/pilot-consumer-venv/bin/python" -m pip install --no-index --no-deps "${wheels[0]}"
+      - name: Recover both project versions and their acceptance behavior
+        shell: bash
+        run: |
+          "$RUNNER_TEMP/pilot-consumer-venv/bin/python" -I -B "$RUNNER_TEMP/independent-pilot-input/independent_project_pilot.py" recover \
+            --input "$RUNNER_TEMP/independent-pilot-input" \
+            --key-file "$RUNNER_TEMP/independent-pilot-key-input/pilot-disposable-key.bin" \
+            --output "$RUNNER_TEMP/independent-pilot-results" \
+            --expected-commit "$GITHUB_SHA" \
+            --require-separate-job
+      - name: Preserve normalized pilot recovery evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: independent-project-pilot-report-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/independent-pilot-results/pilot_consumer_report.json
+            ${{ runner.temp }}/independent-pilot-results/pilot_failure_report.json
+          if-no-files-found: warn
+          retention-days: 30
+
+  assemble-public-assets:
+    if: github.repository == 'jsibitoye/continuity-checkpoint-cli' && github.event_name != 'pull_request'
+    needs: [verify, cross-host-recovery, pilot-producer, pilot-recovery]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Check out the exact public revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Retrieve this attempt's three release gate artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: release-qa-python-*-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/public-release-input
+          digest-mismatch: error
+      - name: Retrieve only normalized synthetic recovery evidence
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: cross-host-recovery-report-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/public-release-input/cross-host-recovery-report-${{ github.run_attempt }}
+          digest-mismatch: error
+      - name: Retrieve only normalized pilot preparation evidence
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: independent-project-pilot-producer-report-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/public-release-input/independent-project-pilot-producer-report-${{ github.run_attempt }}
+          digest-mismatch: error
+      - name: Retrieve only normalized pilot recovery evidence
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: independent-project-pilot-report-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/public-release-input/independent-project-pilot-report-${{ github.run_attempt }}
+          digest-mismatch: error
+      - name: Corroborate runner identities and assemble the reviewed asset allowlist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -I scripts/public_release.py assemble --input "$RUNNER_TEMP/public-release-input" --output "$RUNNER_TEMP/public-release"
+      - name: Save complete public release candidates
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: public-release-assets-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/public-release/
+          if-no-files-found: error
+          retention-days: 30
+
+  publish-assets:
+    if: github.event_name == 'release' && github.event.action == 'published' && github.repository == 'jsibitoye/continuity-checkpoint-cli'
+    needs: assemble-public-assets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the tested public release publisher
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Retrieve only the reviewed public asset bundle
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: public-release-assets-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/public-release
+          digest-mismatch: error
+      - name: Publish without replacement and verify exact asset digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -I scripts/public_release.py publish --input "$RUNNER_TEMP/public-release" --receipt "$RUNNER_TEMP/public-release-publication-receipt.json"
+      - name: Preserve the confirmed publication receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: public-release-publication-receipt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/public-release-publication-receipt.json
           if-no-files-found: warn
           retention-days: 30

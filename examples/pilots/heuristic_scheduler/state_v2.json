@@ -1,0 +1,34 @@
+{
+  "goal": "Preserve two versions of an isolated copy of the pinned public task scheduler and its current requirements.",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Preserve deterministic valid-input scheduling: include each task once, respect capacity and conflicts, and leave inputs unchanged.",
+      "status": "active",
+      "superseded_by": null
+    },
+    {
+      "id": "R2",
+      "text": "Reject a task whose duration exceeds bin capacity with ValueError before scheduling, while preserving the valid-input behavior required by R1.",
+      "status": "active",
+      "superseded_by": null
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "Work only on the six pinned public source files in a disposable copy; do not change the original repository or copy its Git history."
+    },
+    {
+      "id": "D2",
+      "text": "Apply the narrow capacity guard only in the disposable pilot copy and preserve baseline and corrected snapshots independently."
+    }
+  ],
+  "next_steps": [
+    "After recovery, inspect source-state versus latest-state revisions and run the four project acceptance checks before continuing work."
+  ],
+  "unknowns": [
+    "The capacity guard addresses oversized tasks only; this pilot does not establish complete input validation or optimal scheduling.",
+    "The selected file snapshot cannot recover uncaptured edits, original Git history, hidden conversations, or independent account/key access."
+  ]
+}

@@ -20,9 +20,9 @@ Record evidence for the exact public commit and artifact:
 6. Publish the tag and artifact after required checks pass. Retain checksums and
    durable release evidence; temporary CI artifacts alone are insufficient.
 
-Initial release and pilot acceptance remain pending until linked completed
-evidence establishes these results. Do not copy historical outcomes onto a new
-source revision. Public pilot transfer artifacts may contain only the reviewed,
+The first complete public pilot qualification is recorded in [the measured report](PILOT_REPORT.md).
+Each release must still pass on its own exact source revision. Do not copy
+historical outcomes onto a new source revision. Public pilot transfer artifacts may contain only the reviewed,
 already-public scheduler files and generated synthetic state, never upstream
 Git history or actual operational backups. Exclude transfer fixtures and keys
 from permanent release assets.

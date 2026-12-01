@@ -3,7 +3,7 @@
 The public repository has its own root history. Export selected reviewed source;
 never import private branches, Git bundles, operational records or conversation
 archives. Runtime version and preview tag are distinct: this preview uses
-package version0.2.1 and tag v0.2.1-preview.1.
+package version 0.2.1 and tag v0.2.1-preview.1.
 
 ## Save and verify each batch
 
@@ -12,7 +12,7 @@ coherent commit with a guarded non-forced update, and read back the actual commi
 tree and parent. Keep pending work and completed operations explicit in the
 continuation documents. Retain candidate branches until acceptance.
 
-Run the release verifier on Ubuntu24.04 with Python3.12,3.13 and3.14. Pin the
+Run the release verifier on Ubuntu 24.04 with Python 3.12, 3.13 and 3.14. Pin the
 build dependencies and action implementations; select Node explicitly for the
 bridge contract suite. Record actual resolved runtime versions. The hosted
 runner image and package registries still make this a non-hermetic build.

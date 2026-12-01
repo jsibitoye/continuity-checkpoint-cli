@@ -111,9 +111,9 @@ Durations measure the individual prepare/recover invocations. They exclude wheel
 building, artifact download and dependency installation. No speedup, recovery
 time guarantee or large-project performance claim is derived from this workload.
 
-Results are pending until the exact published source commit's producer and
-recovery jobs pass and their artifacts are inspected. A checked-in workflow or
-this document does not establish a successful run.
+The first completed qualification is recorded in [the measured report](../../../docs/PILOT_REPORT.md).
+Each release run repeats this exercise on its exact source commit. A checked-in
+workflow alone does not establish a successful run.
 
 ## Primary documentation
 

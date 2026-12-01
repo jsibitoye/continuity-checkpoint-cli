@@ -1,0 +1,436 @@
+{
+  "format_version": 1,
+  "batch_id": "public-pilot-002",
+  "qualified_commit": "1d255a5b6cfd8080294e08ff132702ee68cb5ac6",
+  "qualified_tree": "ae4841d20d883b43f5d89f4eb52f2e4a7af6ea40",
+  "workflow_url": "https://github.com/jsibitoye/continuity-checkpoint-cli/actions/runs/46668619250",
+  "result": "passed_with_authenticated_distinct_runner_readback",
+  "producer_report": {
+    "backup_bytes": 70575,
+    "backup_sha256": "7eb0e2e784340bde937e6f8a74d89e3452aeca82e46115b521d56abbc5adefc5",
+    "baseline": {
+      "acceptance": {
+        "baseline_is_characterization_not_capacity_acceptance": true,
+        "capacity_contract_satisfied": false,
+        "elapsed_seconds": 0.326481,
+        "errors": 0,
+        "failures": 0,
+        "format_version": 1,
+        "mode": "baseline",
+        "observations": {
+          "golden_loads": [
+            19,
+            17
+          ],
+          "golden_schedule": [
+            [
+              "T1",
+              "T3"
+            ],
+            [
+              "T2",
+              "T4",
+              "T5"
+            ]
+          ],
+          "oversized_task": {
+            "capacity": 20,
+            "duration": 21,
+            "known_limit_reproduced": true,
+            "rejected": false,
+            "returned_bin_load": 21
+          }
+        },
+        "passed": true,
+        "python": "3.12.16",
+        "scheduler_sha256": "4c618b565d242022d2b8b4b8ad73f71d788506ad12841bacd64f2ae8f67cd2e6",
+        "skipped": 0,
+        "tests_run": 4
+      },
+      "bytes": 12397,
+      "files": 8,
+      "resume": {
+        "action_count": 0,
+        "latest_state_revision": 2,
+        "snapshot_id": "9c6c6736a4024aeba0c14b980798ba12",
+        "snapshot_is_stale": true,
+        "snapshot_state_revision": 1,
+        "workspace_freshness": "not_checked"
+      }
+    },
+    "fixed": {
+      "acceptance": {
+        "baseline_is_characterization_not_capacity_acceptance": false,
+        "capacity_contract_satisfied": true,
+        "elapsed_seconds": 0.065003,
+        "errors": 0,
+        "failures": 0,
+        "format_version": 1,
+        "mode": "fixed",
+        "observations": {
+          "golden_loads": [
+            19,
+            17
+          ],
+          "golden_schedule": [
+            [
+              "T1",
+              "T3"
+            ],
+            [
+              "T2",
+              "T4",
+              "T5"
+            ]
+          ],
+          "oversized_task": {
+            "capacity": 20,
+            "duration": 21,
+            "known_limit_reproduced": false,
+            "rejected": true
+          }
+        },
+        "passed": true,
+        "python": "3.12.16",
+        "scheduler_sha256": "be86744cdcbc53b22045a8d175faac79d8b444aa323997a18c7e7b8d6a43db62",
+        "skipped": 0,
+        "tests_run": 4
+      },
+      "bytes": 12547,
+      "files": 8,
+      "resume": {
+        "action_count": 0,
+        "latest_state_revision": 2,
+        "snapshot_id": "273b244d922845f8a408357f51725827",
+        "snapshot_is_stale": false,
+        "snapshot_state_revision": 2,
+        "workspace_freshness": "not_checked"
+      }
+    },
+    "format_version": 1,
+    "key_scope": "Disposable public test key; separate transfer is not independent custody",
+    "original_workspace_and_store_removed": true,
+    "passed": true,
+    "phase": "prepared",
+    "producer_environment": {
+      "commit": "1d255a5b6cfd8080294e08ff132702ee68cb5ac6",
+      "github_actions": true,
+      "job": "pilot-producer",
+      "repository": "jsibitoye/continuity-checkpoint-cli",
+      "run_attempt": "1",
+      "run_id": "46668619250",
+      "runner_environment": "github-hosted"
+    },
+    "public_test_material_only": true,
+    "recovery_completed": false,
+    "runtime": {
+      "cryptography": "50.0.0",
+      "operating_system": "Linux",
+      "package": "continuity-checkpoint",
+      "package_files_verified": 13,
+      "python": "3.12.16",
+      "sqlite": "3.45.1",
+      "version": "0.2.1",
+      "wheel_sha256": "94bf8541b7781f03a02713867a588337a8359cc6c7416c2bcf61214cd846d63b"
+    },
+    "snapshot_count": 2,
+    "source": {
+      "commit": "98c781f1b579b3606be784b69e817a36c9b22270",
+      "git_history_copied": false,
+      "repository": "jsibitoye/HeursticBinPackaging",
+      "selected_bytes": 5587,
+      "selected_files": 6,
+      "selection_verified_against_git_tree": true,
+      "source_acquisition": "Public HTTPS GitHub readback plus exact Git blob verification",
+      "tracked_bytecode_copied": false,
+      "tree": "71395699e83b74f2e284d714a7348774b224d91a"
+    },
+    "source_manifest_sha256": "8d95b953680b877d1431d0cd204cd148d8535aff4c6a427c362c4386881ac89a",
+    "state_revision_count": 2,
+    "store_id": "2c14eba6539b479badc93591a02fe082",
+    "timing_scope": "Preparation invocation only; excludes wheel build and dependency installation",
+    "timings": {
+      "backup_export_seconds": 0.01062,
+      "backup_readback_seconds": 0.002714,
+      "baseline_capture_seconds": 0.001429,
+      "fixed_capture_seconds": 0.001372,
+      "source_acquisition_seconds": 1.382156,
+      "total_prepare_seconds": 1.803489
+    },
+    "utility_source_commit": "1d255a5b6cfd8080294e08ff132702ee68cb5ac6"
+  },
+  "consumer_report": {
+    "backup_bytes": 70575,
+    "backup_sha256": "7eb0e2e784340bde937e6f8a74d89e3452aeca82e46115b521d56abbc5adefc5",
+    "baseline": {
+      "acceptance": {
+        "baseline_is_characterization_not_capacity_acceptance": true,
+        "capacity_contract_satisfied": false,
+        "elapsed_seconds": 0.305009,
+        "errors": 0,
+        "failures": 0,
+        "format_version": 1,
+        "mode": "baseline",
+        "observations": {
+          "golden_loads": [
+            19,
+            17
+          ],
+          "golden_schedule": [
+            [
+              "T1",
+              "T3"
+            ],
+            [
+              "T2",
+              "T4",
+              "T5"
+            ]
+          ],
+          "oversized_task": {
+            "capacity": 20,
+            "duration": 21,
+            "known_limit_reproduced": true,
+            "rejected": false,
+            "returned_bin_load": 21
+          }
+        },
+        "passed": true,
+        "python": "3.12.16",
+        "scheduler_sha256": "4c618b565d242022d2b8b4b8ad73f71d788506ad12841bacd64f2ae8f67cd2e6",
+        "skipped": 0,
+        "tests_run": 4
+      },
+      "bytes": 12397,
+      "file_count": 8,
+      "hashes_and_modes_match": true,
+      "resume": {
+        "action_count": 0,
+        "latest_state_revision": 2,
+        "snapshot_id": "9c6c6736a4024aeba0c14b980798ba12",
+        "snapshot_is_stale": true,
+        "snapshot_state_revision": 1,
+        "workspace_freshness": "not_checked"
+      },
+      "snapshot_id": "9c6c6736a4024aeba0c14b980798ba12"
+    },
+    "database_sha256": "996dcd30615c477437a369e5ba715367ef8e326b4ff2c92eece3e21da3b726b2",
+    "external_runner_corroboration_required": true,
+    "fixed": {
+      "acceptance": {
+        "baseline_is_characterization_not_capacity_acceptance": false,
+        "capacity_contract_satisfied": true,
+        "elapsed_seconds": 0.064658,
+        "errors": 0,
+        "failures": 0,
+        "format_version": 1,
+        "mode": "fixed",
+        "observations": {
+          "golden_loads": [
+            19,
+            17
+          ],
+          "golden_schedule": [
+            [
+              "T1",
+              "T3"
+            ],
+            [
+              "T2",
+              "T4",
+              "T5"
+            ]
+          ],
+          "oversized_task": {
+            "capacity": 20,
+            "duration": 21,
+            "known_limit_reproduced": false,
+            "rejected": true
+          }
+        },
+        "passed": true,
+        "python": "3.12.16",
+        "scheduler_sha256": "be86744cdcbc53b22045a8d175faac79d8b444aa323997a18c7e7b8d6a43db62",
+        "skipped": 0,
+        "tests_run": 4
+      },
+      "bytes": 12547,
+      "file_count": 8,
+      "hashes_and_modes_match": true,
+      "resume": {
+        "action_count": 0,
+        "latest_state_revision": 2,
+        "snapshot_id": "273b244d922845f8a408357f51725827",
+        "snapshot_is_stale": false,
+        "snapshot_state_revision": 2,
+        "workspace_freshness": "not_checked"
+      },
+      "snapshot_id": "273b244d922845f8a408357f51725827"
+    },
+    "format_version": 1,
+    "github_checkout_workspace_verified_empty": true,
+    "independent_github_job_observed": true,
+    "independent_host_acceptance": "pending_authenticated_job_readback",
+    "limitations": [
+      "Controlled technical pilot on an isolated copy of an existing project; no user adoption or production deployment.",
+      "The baseline check characterizes and reproduces its known oversized-task limit; the isolated change rejects that input.",
+      "Only six selected public source files, an acceptance script and source manifest are captured; no Git history or bytecode.",
+      "The original project repository is not changed and its source is not relicensed by this pilot.",
+      "Distinct job environment values need authenticated GitHub job/runner readback before independent-host acceptance.",
+      "The disposable key and backup are public test material in the same account; independent key custody and account-loss recovery are not established.",
+      "No actual ChatGPT workspace loss, uncaptured-edit recovery, unattended operation or recovery-time guarantee is exercised."
+    ],
+    "original_workspace_and_store_removed": true,
+    "passed": true,
+    "phase": "recovered",
+    "producer_runtime": {
+      "cryptography": "50.0.0",
+      "operating_system": "Linux",
+      "package": "continuity-checkpoint",
+      "package_files_verified": 13,
+      "python": "3.12.16",
+      "sqlite": "3.45.1",
+      "version": "0.2.1",
+      "wheel_sha256": "94bf8541b7781f03a02713867a588337a8359cc6c7416c2bcf61214cd846d63b"
+    },
+    "public_test_material_only": true,
+    "recovery_inputs": "Transferred installed wheel, harness, complete backup and disposable key only",
+    "runtime": {
+      "cryptography": "50.0.0",
+      "operating_system": "Linux",
+      "package": "continuity-checkpoint",
+      "package_files_verified": 13,
+      "python": "3.12.16",
+      "sqlite": "3.45.1",
+      "version": "0.2.1",
+      "wheel_sha256": "94bf8541b7781f03a02713867a588337a8359cc6c7416c2bcf61214cd846d63b"
+    },
+    "snapshots_recovered": 2,
+    "source": {
+      "commit": "98c781f1b579b3606be784b69e817a36c9b22270",
+      "git_history_copied": false,
+      "repository": "jsibitoye/HeursticBinPackaging",
+      "selected_bytes": 5587,
+      "selected_files": 6,
+      "selection_verified_against_git_tree": true,
+      "source_acquisition": "Public HTTPS GitHub readback plus exact Git blob verification",
+      "tracked_bytecode_copied": false,
+      "tree": "71395699e83b74f2e284d714a7348774b224d91a"
+    },
+    "source_checkout_on_recovery_host": false,
+    "state_revisions_recovered": 2,
+    "store_id": "2c14eba6539b479badc93591a02fe082",
+    "timing_scope": "Recovery invocation only; excludes artifact download and dependency installation",
+    "timings": {
+      "backup_import_seconds": 0.00329,
+      "backup_verification_seconds": 0.009771,
+      "baseline_restore_seconds": 0.003188,
+      "fixed_restore_seconds": 0.002986,
+      "total_recovery_after_download_and_install_seconds": 0.399193
+    },
+    "upstream_source_relicensed": false,
+    "utility_source_commit": "1d255a5b6cfd8080294e08ff132702ee68cb5ac6",
+    "wheel_sha256": "94bf8541b7781f03a02713867a588337a8359cc6c7416c2bcf61214cd846d63b"
+  },
+  "authenticated_runner_readback": {
+    "basis": "Authenticated GitHub jobs API for this exact run attempt",
+    "commit": "1d255a5b6cfd8080294e08ff132702ee68cb5ac6",
+    "independent_project_pilot_distinct_runners": true,
+    "jobs": {
+      "cross-host-recovery": {
+        "completed_at": "2026-12-01T14:34:06Z",
+        "conclusion": "success",
+        "head_sha": "1d255a5b6cfd8080294e08ff132702ee68cb5ac6",
+        "html_url": "https://github.com/jsibitoye/continuity-checkpoint-cli/actions/runs/46668619250/job/142718077003",
+        "id": 142718077003,
+        "name": "cross-host-recovery",
+        "run_id": 46668619250,
+        "runner_id": 1000000767,
+        "started_at": "2026-12-01T14:33:52Z"
+      },
+      "pilot-producer": {
+        "completed_at": "2026-12-01T14:34:23Z",
+        "conclusion": "success",
+        "head_sha": "1d255a5b6cfd8080294e08ff132702ee68cb5ac6",
+        "html_url": "https://github.com/jsibitoye/continuity-checkpoint-cli/actions/runs/46668619250/job/142718076921",
+        "id": 142718076921,
+        "name": "pilot-producer",
+        "run_id": 46668619250,
+        "runner_id": 1000000768,
+        "started_at": "2026-12-01T14:33:53Z"
+      },
+      "pilot-recovery": {
+        "completed_at": "2026-12-01T14:34:53Z",
+        "conclusion": "success",
+        "head_sha": "1d255a5b6cfd8080294e08ff132702ee68cb5ac6",
+        "html_url": "https://github.com/jsibitoye/continuity-checkpoint-cli/actions/runs/46668619250/job/142718465483",
+        "id": 142718465483,
+        "name": "pilot-recovery",
+        "run_id": 46668619250,
+        "runner_id": 1000000769,
+        "started_at": "2026-12-01T14:34:27Z"
+      },
+      "verify-python-3.12": {
+        "completed_at": "2026-12-01T14:33:49Z",
+        "conclusion": "success",
+        "head_sha": "1d255a5b6cfd8080294e08ff132702ee68cb5ac6",
+        "html_url": "https://github.com/jsibitoye/continuity-checkpoint-cli/actions/runs/46668619250/job/142717354263",
+        "id": 142717354263,
+        "name": "verify-python-3.12",
+        "run_id": 46668619250,
+        "runner_id": 1000000766,
+        "started_at": "2026-12-01T14:32:50Z"
+      },
+      "verify-python-3.13": {
+        "completed_at": "2026-12-01T14:33:36Z",
+        "conclusion": "success",
+        "head_sha": "1d255a5b6cfd8080294e08ff132702ee68cb5ac6",
+        "html_url": "https://github.com/jsibitoye/continuity-checkpoint-cli/actions/runs/46668619250/job/142717354244",
+        "id": 142717354244,
+        "name": "verify-python-3.13",
+        "run_id": 46668619250,
+        "runner_id": 1000000764,
+        "started_at": "2026-12-01T14:32:49Z"
+      },
+      "verify-python-3.14": {
+        "completed_at": "2026-12-01T14:33:36Z",
+        "conclusion": "success",
+        "head_sha": "1d255a5b6cfd8080294e08ff132702ee68cb5ac6",
+        "html_url": "https://github.com/jsibitoye/continuity-checkpoint-cli/actions/runs/46668619250/job/142717353816",
+        "id": 142717353816,
+        "name": "verify-python-3.14",
+        "run_id": 46668619250,
+        "runner_id": 1000000765,
+        "started_at": "2026-12-01T14:32:50Z"
+      }
+    },
+    "passed": true,
+    "repository": "jsibitoye/continuity-checkpoint-cli",
+    "run_attempt": "1",
+    "run_id": "46668619250",
+    "synthetic_recovery_distinct_runners": true,
+    "tree": "ae4841d20d883b43f5d89f4eb52f2e4a7af6ea40"
+  },
+  "candidate_artifact_hashes": {
+    "continuity-checkpoint-v0.2.1-preview.1-evidence.zip": {
+      "bytes": 51095,
+      "sha256": "c84fa39bd51b77916247e5a34c55600bc4224b0502c9a88db7f765625b860fc7"
+    },
+    "continuity-checkpoint-v0.2.1-preview.1-public-history.bundle": {
+      "bytes": 227745,
+      "sha256": "060f5dee08be6ae863c4ab0d9809a893ff79c4a84a033a97922872f304e2e394"
+    },
+    "continuity-checkpoint-v0.2.1-preview.1-source.zip": {
+      "bytes": 238389,
+      "sha256": "12bad82b688cdb235ac07b9da9ead583e51c41a9ae2eed3b1df3fd8741dba5de"
+    },
+    "continuity_checkpoint-0.2.1-py3-none-any.whl": {
+      "bytes": 64623,
+      "sha256": "94bf8541b7781f03a02713867a588337a8359cc6c7416c2bcf61214cd846d63b"
+    }
+  },
+  "interpretation": "The raw consumer report preserves its original pending-corroboration wording. The separate authenticated job readback above confirms distinct assigned runners.",
+  "artifact_scope": "Hashes here identify the first qualification run's candidate artifacts. Published release assets have their own exact-commit manifest and checksums.",
+  "retained_source_scope": "Only reviewed public scheduler source and generated test data; no actual operational backup, key or original Git history.",
+  "limitation": "Controlled independent-project technical pilot, not actual external adoption, actual ChatGPT workspace loss, unattended operation or independent account/key recovery."
+}

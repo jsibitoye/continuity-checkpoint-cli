@@ -18,6 +18,12 @@
       "text": "Tie release and pilot claims to exact inputs and completed verification.",
       "status": "active",
       "superseded_by": null
+    },
+    {
+      "id": "PUB-R4",
+      "text": "Retain explicit per-file recovery hashes and modes with normalized reports and authenticated runner evidence in permanent release assets.",
+      "status": "active",
+      "superseded_by": null
     }
   ],
   "decisions": [
@@ -32,15 +38,20 @@
     {
       "id": "PUB-D3",
       "text": "Run the controlled pilot only on reviewed, already-public scheduler source and synthetic state; leave the upstream repository unchanged."
+    },
+    {
+      "id": "PUB-D4",
+      "text": "The independent scheduler pilot passed at public commit1d255a5b6cfd8080294e08ff132702ee68cb5ac6 in run46668619250; keep this evidence distinct from later exact-commit release runs."
     }
   ],
   "next_steps": [
-    "Verify the exact public source revision and installed package in hosted CI.",
-    "Run and document the separate-project producer and recovery pilot.",
-    "Review public evidence and publish the preview after required gates pass."
+    "Read the actual preview tag, release assets and confirmation receipt before attempting any publication.",
+    "Complete any unconfirmed release gate using its exact current source revision; do not repeat confirmed effects.",
+    "Collect reproducible external feedback; preserve the rights holder's choice of any future broad reuse license."
   ],
   "unknowns": [
-    "Initial public release acceptance and pilot outcomes remain pending until linked execution evidence is published.",
-    "Unattended deployment, independent key custody and recovery after an actual hosted ChatGPT workspace loss are not established by this preview."
+    "Actual release availability must be established from current tag, workflow and asset readback; a checked-in plan alone is insufficient.",
+    "Unattended deployment, independent key custody, actual external adoption and recovery after an actual hosted ChatGPT workspace loss are not established.",
+    "A broad reuse license and upstream OpenAI acceptance have not been established."
   ]
 }

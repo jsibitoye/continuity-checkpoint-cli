@@ -183,6 +183,26 @@ def assemble(args):
     require(pilot["passed"] is True and pilot["phase"] == "recovered" and
             pilot["utility_source_commit"] == ctx["commit"] and
             pilot["independent_github_job_observed"] is True, "Independent project pilot evidence failed")
+    pilot_details = read(pilot_dir / "pilot_consumer_details.json")
+    require(pilot_details["passed"] is True and pilot_details["phase"] == "recovered_details"
+            and pilot_details["utility_source_commit"] == ctx["commit"],
+            "Pilot per-file evidence identity mismatch")
+    for role, job_name in (("producer_environment", "pilot-producer"),
+                           ("consumer_environment", "pilot-recovery")):
+        observed = pilot_details[role]
+        require(observed["repository"] == REPOSITORY and observed["commit"] == ctx["commit"]
+                and observed["run_id"] == ctx["run_id"]
+                and observed["run_attempt"] == ctx["run_attempt"]
+                and observed["job"] == job_name, "Pilot per-file evidence run mismatch")
+    for version_name in ("baseline", "fixed"):
+        detailed = pilot_details["recovered"][version_name]
+        summary = pilot[version_name]
+        require(detailed["snapshot_id"] == summary["snapshot_id"]
+                and detailed["hashes_and_modes_match"] is True
+                and len(detailed["files"]) == summary["file_count"]
+                and sum(item["bytes"] for item in detailed["files"].values()) == summary["bytes"],
+                "Pilot per-file evidence summary mismatch")
+    evidence["independent_project_pilot_details.json"] = json_bytes(pilot_details)
     evidence["synthetic_recovery.json"] = json_bytes(recovery)
     evidence["independent_project_pilot.json"] = json_bytes(pilot)
     require(chosen_wheel is not None, "Missing selected wheel")

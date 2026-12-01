@@ -272,6 +272,7 @@ jobs:
           name: independent-project-pilot-report-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/independent-pilot-results/pilot_consumer_report.json
+            ${{ runner.temp }}/independent-pilot-results/pilot_consumer_details.json
             ${{ runner.temp }}/independent-pilot-results/pilot_failure_report.json
           if-no-files-found: warn
           retention-days: 30

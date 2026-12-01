@@ -7,10 +7,11 @@ verified checkpoints.
 Created by Joshua Seyi Ibitoye (`jsibitoye`) with ChatGPT assistance. This is an
 independent utility. It does not modify hosted ChatGPT or recover uncaptured conversations.
 
-**Public technical preview:** planned tag `v0.2.1-preview.1`, runtime version
+**Public technical preview:** release tag `v0.2.1-preview.1`, runtime version
 `0.2.1`. No open-source or general reuse license has been selected; see
-[LICENSE](LICENSE). Initial public release acceptance and the independent-project
-pilot remain pending until their exact passing evidence is published.
+[LICENSE](LICENSE). The independent-project pilot and three-version verification passed;
+[read the measured result](docs/PILOT_REPORT.md). The release assets have their own
+exact-commit verification manifest and checksums.
 
 ## What it preserves
 

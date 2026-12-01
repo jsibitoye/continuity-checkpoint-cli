@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "continuity-checkpoint"
+version = "0.2.1"
+description = "Verified work checkpoints, supervised capture and complete-store recovery for Linux"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+authors = [{name = "Joshua Seyi Ibitoye"}]
+license = "LicenseRef-All-Rights-Reserved"
+license-files = ["LICENSE"]
+
+[project.urls]
+Repository = "https://github.com/jsibitoye/continuity-checkpoint-cli"
+Documentation = "https://github.com/jsibitoye/continuity-checkpoint-cli#readme"
+Issues = "https://github.com/jsibitoye/continuity-checkpoint-cli/issues"
+
+[project.optional-dependencies]
+encryption = ["cryptography>=50.0.0,<51"]
+
+[project.scripts]
+continuity-checkpoint = "continuity_checkpoint.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["continuity_checkpoint*"]

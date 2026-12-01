@@ -1,0 +1,6 @@
+{
+  "external_id": "synthetic-operation-1",
+  "observed_at": "2026-11-30T12:00:00+00:00",
+  "verification": "service_readback",
+  "result": {"status": "closed", "synthetic_example": true}
+}

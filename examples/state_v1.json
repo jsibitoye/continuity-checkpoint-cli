@@ -1,0 +1,11 @@
+{
+  "goal": "Preserve the agreed behavior of a synthetic login screen.",
+  "requirements": [
+    {"id": "R1", "text": "Use a single-column login form.", "status": "active", "superseded_by": null}
+  ],
+  "decisions": [
+    {"id": "D1", "text": "The initial prototype uses synthetic account data only."}
+  ],
+  "next_steps": ["Check the approved layout on a narrow viewport."],
+  "unknowns": ["No live authentication service has been connected."]
+}

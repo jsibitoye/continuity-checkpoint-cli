@@ -1,0 +1,13 @@
+{
+  "goal": "Preserve the agreed behavior of a synthetic login screen.",
+  "requirements": [
+    {"id": "R1", "text": "Use a single-column login form.", "status": "superseded", "superseded_by": "R2"},
+    {"id": "R2", "text": "Use the approved two-column login layout.", "status": "active", "superseded_by": null}
+  ],
+  "decisions": [
+    {"id": "D1", "text": "The initial prototype uses synthetic account data only."},
+    {"id": "D2", "text": "The second requirements revision explicitly replaces the initial layout."}
+  ],
+  "next_steps": ["Implement requirement R2 and run layout acceptance checks."],
+  "unknowns": ["No live authentication service has been connected."]
+}

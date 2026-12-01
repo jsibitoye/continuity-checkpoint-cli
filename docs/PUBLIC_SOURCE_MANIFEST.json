@@ -1,0 +1,398 @@
+{
+  "format_version": 1,
+  "export": "Explicit source allowlist with an independent public root history",
+  "package_version": "0.2.1",
+  "initial_public_root": "b7be98f7440751a11165793f28b5ef8820aab401",
+  "runtime_behavior_changes": false,
+  "original_files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "git_blob_sha1": "88f4832f74a4ebbeacc068ac2667d4ee767cd969",
+      "size_bytes": 6582,
+      "git_mode": "100644",
+      "changed_for_public_preview": true
+    },
+    {
+      "path": ".gitignore",
+      "git_blob_sha1": "f3fbd620b88461bfa00288e13330b1ee5588adda",
+      "size_bytes": 195,
+      "git_mode": "100644",
+      "changed_for_public_preview": true
+    },
+    {
+      "path": "continuity_checkpoint/__init__.py",
+      "git_blob_sha1": "5035fad00fbcb6022b0dc592a5dc0cadf4390f3b",
+      "size_bytes": 107,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "continuity_checkpoint/__main__.py",
+      "git_blob_sha1": "c0837167cb094ef1860e7f466872776738ed6ee3",
+      "size_bytes": 18671,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "continuity_checkpoint/backup.py",
+      "git_blob_sha1": "477cdfc1b555584280ca9ea075073c5205741529",
+      "size_bytes": 27701,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "continuity_checkpoint/backup_runner.py",
+      "git_blob_sha1": "eddf8bdfa4c6c6d55b012e8a6f4ceb377fc34200",
+      "size_bytes": 20630,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "continuity_checkpoint/db.py",
+      "git_blob_sha1": "9a847592e8634766c1a527fa65a0e42bc6a90837",
+      "size_bytes": 11090,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "continuity_checkpoint/handoff.py",
+      "git_blob_sha1": "3e8f2c0634492a0a05a60910a4133bbe05d476f8",
+      "size_bytes": 18948,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "continuity_checkpoint/health.py",
+      "git_blob_sha1": "5beed84bb32dffbfacf2076098327c27ee68375c",
+      "size_bytes": 8914,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "continuity_checkpoint/ledger.py",
+      "git_blob_sha1": "972a4f48c76c1ae855ed6e9a0db1b3c4819f9a4f",
+      "size_bytes": 15789,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "continuity_checkpoint/maintenance.py",
+      "git_blob_sha1": "f228d4ce1c91980ce4de8df6be229e8d24f65dd4",
+      "size_bytes": 10313,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "continuity_checkpoint/project.py",
+      "git_blob_sha1": "32ea622a12f71ff4e80cdb2c996dfdd1d9e20a53",
+      "size_bytes": 10644,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "continuity_checkpoint/runner.py",
+      "git_blob_sha1": "baa1805562673b7349029d95d80bc6b680041072",
+      "size_bytes": 15486,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "continuity_checkpoint/session.py",
+      "git_blob_sha1": "d7fd95dd3a3b400ea444fa31f96d09fba42d116e",
+      "size_bytes": 26310,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "continuity_checkpoint/snapshots.py",
+      "git_blob_sha1": "3083afebae9856677b83dce405037de175a0d2c4",
+      "size_bytes": 19771,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "deploy/continuity-checkpoint-backup.service.example",
+      "git_blob_sha1": "db5384c124bcca92d6d4afdb5099126722a439a6",
+      "size_bytes": 714,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "deploy/continuity-checkpoint-backup.timer.example",
+      "git_blob_sha1": "444cbf0c36a0c54b150fe038a99023cb0f7e98e9",
+      "size_bytes": 364,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "deploy/continuity-checkpoint.service.example",
+      "git_blob_sha1": "f8392aa73b1312d3ca1d62e16c68329813dad2b6",
+      "size_bytes": 895,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "docs/AUTOMATIC_CAPTURE.md",
+      "git_blob_sha1": "eaceea6a763ee8454a61a0ee3247ba3448049601",
+      "size_bytes": 6913,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "docs/BACKUP_FORMAT.md",
+      "git_blob_sha1": "a3aeae1f2e7aa936b6a126e1598e591e0686cd80",
+      "size_bytes": 9180,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "docs/BACKUP_OPERATIONS.md",
+      "git_blob_sha1": "9bc908a1e0611d6edf6d879517d1aa5aacab32d4",
+      "size_bytes": 11485,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "docs/FORMAT.md",
+      "git_blob_sha1": "a3510800dfb0304b6a3999ae2f2303e144a35638",
+      "size_bytes": 18015,
+      "git_mode": "100644",
+      "changed_for_public_preview": true
+    },
+    {
+      "path": "docs/HOST_QUALIFICATION.md",
+      "git_blob_sha1": "13bb3e6f95f4480e66b04ceb1b6c8049977e556d",
+      "size_bytes": 9072,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "docs/OPERATIONS.md",
+      "git_blob_sha1": "438c4a65a7a19b5e519efe9f562afdb2bdbc46a4",
+      "size_bytes": 14046,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "docs/ledger_notes.md",
+      "git_blob_sha1": "69668e68e9196287331ad399511e9070dcfdd9f1",
+      "size_bytes": 3799,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "docs/snapshot_notes.md",
+      "git_blob_sha1": "dc0ec31c74fb3dc37056c71c5fb58d38647058ba",
+      "size_bytes": 4156,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "examples/action_intent.json",
+      "git_blob_sha1": "fb3ffab19143e4c37f394afec2ec42cc7c6e96fe",
+      "size_bytes": 64,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "examples/action_receipt.json",
+      "git_blob_sha1": "24e34f9564bbf9870456d3284a74e1792b11f22f",
+      "size_bytes": 190,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "examples/run_demo.py",
+      "git_blob_sha1": "4463f63b7b6c3344cfde45f4a5d0eaaf835ab392",
+      "size_bytes": 16770,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "examples/state_v1.json",
+      "git_blob_sha1": "b3475984ea3c00c66ddfdd31f33fff856a38b628",
+      "size_bytes": 447,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "examples/state_v2.json",
+      "git_blob_sha1": "536a62cb9595a148d7139417ac3ef9981181a450",
+      "size_bytes": 678,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "pyproject.toml",
+      "git_blob_sha1": "1f14ed5575d5c1395cc5397621efc77376053bd9",
+      "size_bytes": 537,
+      "git_mode": "100644",
+      "changed_for_public_preview": true
+    },
+    {
+      "path": "scripts/cross_host_recovery.py",
+      "git_blob_sha1": "fda93cb7565cc57b692618a61659943f32b635bc",
+      "size_bytes": 21085,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "scripts/measure_workload.py",
+      "git_blob_sha1": "10c16656b3fd0ed477bbb496dcfa267fcb820f74",
+      "size_bytes": 13745,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "scripts/qualify_host.py",
+      "git_blob_sha1": "ad2008271e530cd12dbc3463d9460329c098d3c4",
+      "size_bytes": 22280,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "scripts/session_bridge.js",
+      "git_blob_sha1": "ea8b03f02229839e1a59d95d8cb57151f1af80a6",
+      "size_bytes": 32144,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "scripts/verify_release.py",
+      "git_blob_sha1": "df0ef07ded7d4d26c767d5f675188377fed7f0a3",
+      "size_bytes": 35063,
+      "git_mode": "100644",
+      "changed_for_public_preview": true
+    },
+    {
+      "path": "tests/__init__.py",
+      "git_blob_sha1": "1083f42b64d4bff8c60e5bcc480ca286a7d50bc7",
+      "size_bytes": 54,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "tests/run_suite.py",
+      "git_blob_sha1": "35cc8e0c3c2631a01053fa96e50ac20040d1f8bc",
+      "size_bytes": 3079,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "tests/test_backup.py",
+      "git_blob_sha1": "842dca1fa022ff0ca6c3bd6b915e4caf1cce09e6",
+      "size_bytes": 13316,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "tests/test_backup_runner.py",
+      "git_blob_sha1": "2016410584dd795a4ea08f276720d52984f1919c",
+      "size_bytes": 19674,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "tests/test_capacity_health.py",
+      "git_blob_sha1": "2e4a9b249fcbcb220a599c2bab5246a4fd92a295",
+      "size_bytes": 8867,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "tests/test_cli_operations.py",
+      "git_blob_sha1": "3b4cb80f353578f7e53a7cb1efade0db760bf6f0",
+      "size_bytes": 5129,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "tests/test_cli_production.py",
+      "git_blob_sha1": "b8c11705078a0ec7f07f0b83608ff3688554a21f",
+      "size_bytes": 9240,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "tests/test_continuity.py",
+      "git_blob_sha1": "d057b62b889d93218bbb1e166065f5d9afbbd357",
+      "size_bytes": 23974,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "tests/test_cross_host_identity.py",
+      "git_blob_sha1": "f13f341a063e229976a462d6e968a988bab07dc5",
+      "size_bytes": 4740,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "tests/test_handoff.py",
+      "git_blob_sha1": "90680b9f56f71a02ddab87cb661398e1cea52534",
+      "size_bytes": 12312,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "tests/test_host_qualification.py",
+      "git_blob_sha1": "5b400b1eb59514f20d9d11c1a772729303cf9811",
+      "size_bytes": 9862,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "tests/test_maintenance.py",
+      "git_blob_sha1": "d248b0d23c0ef19662dfb5a27699e0c18a428503",
+      "size_bytes": 13200,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "tests/test_production_review.py",
+      "git_blob_sha1": "f8ab17d085f0e29c5fdde94920c546fd76b766e3",
+      "size_bytes": 14153,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "tests/test_runner.py",
+      "git_blob_sha1": "45215d3a5d3ddc071b707782603089eca0c2a700",
+      "size_bytes": 15859,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "tests/test_session.py",
+      "git_blob_sha1": "239e7421feab4a072732e1034d2a8a0b0c6bbb3f",
+      "size_bytes": 18701,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    },
+    {
+      "path": "tests/test_session_bridge.cjs",
+      "git_blob_sha1": "71cd448c58a4766b296a1f557f9e7d17b8290ab4",
+      "size_bytes": 25804,
+      "git_mode": "100644",
+      "changed_for_public_preview": false
+    }
+  ],
+  "new_files": [
+    "AGENTS.md",
+    "CONTINUATION_STATE.json",
+    "CONTINUE_HERE.md",
+    "LICENSE",
+    "README.md",
+    "docs/PRIMARY_PRODUCTION_GATES.md",
+    "docs/PUBLIC_SOURCE_MANIFEST.json",
+    "docs/RELEASE_PROCESS.md",
+    "docs/SESSION_ADAPTER.md"
+  ],
+  "excluded_categories": [
+    "Private Git ancestry and branches",
+    "Conversation and support records",
+    "Operational stores, keys and backups",
+    "Historical evidence from other source revisions"
+  ],
+  "verification": "Fresh public CI and its source hash inventory determine acceptance of the assembled tree."
+}

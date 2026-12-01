@@ -1,0 +1,19 @@
+# Example systemd user unit. Replace both absolute paths before installing.
+# Install under the matching name continuity-checkpoint-backup.service.
+# Qualify paths, destination mount, timeout and user-manager lifetime on the host.
+[Unit]
+Description=Continuity Checkpoint verified complete-store backup
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h
+ExecStart=/ABSOLUTE/PATH/TO/venv/bin/continuity-checkpoint backup-cycle --config /ABSOLUTE/PATH/TO/backup.json
+# Keep this above timeout_seconds in backup.json (default 60 seconds).
+TimeoutStartSec=120s
+TimeoutStopSec=30s
+KillMode=control-group
+UMask=0077
+NoNewPrivileges=yes
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=continuity-checkpoint-backup

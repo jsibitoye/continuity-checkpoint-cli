@@ -1,0 +1,144 @@
+name: Release verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: verify-python-${{ matrix.python-version }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13", "3.14"]
+    steps:
+      - name: Check out source
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install Node for JavaScript contract tests
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.23.0"
+          package-manager-cache: false
+      - name: Install build tools and optional encryption test dependency
+        run: python -m pip install --disable-pip-version-check "pip==26.2.2" "setuptools==84.2.1" "wheel==0.48.0" "cryptography==50.0.0"
+      - name: Test source and verify the isolated installed release
+        run: python scripts/verify_release.py --output-dir "$RUNNER_TEMP/release-qa"
+      - name: Prepare a disposable encrypted fixture for another host
+        if: matrix.python-version == '3.12'
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/cross-host-producer-venv"
+          "$RUNNER_TEMP/cross-host-producer-venv/bin/python" -m pip install --disable-pip-version-check "cryptography==50.0.0"
+          wheels=("$RUNNER_TEMP"/release-qa/*.whl)
+          test "${#wheels[@]}" = 1
+          "$RUNNER_TEMP/cross-host-producer-venv/bin/python" -m pip install --no-index --no-deps "${wheels[0]}"
+          "$RUNNER_TEMP/cross-host-producer-venv/bin/python" -I scripts/cross_host_recovery.py prepare \
+            --wheel "${wheels[0]}" \
+            --output "$RUNNER_TEMP/cross-host-fixture" \
+            --key-output "$RUNNER_TEMP/cross-host-synthetic-key" \
+            --commit "$GITHUB_SHA"
+      - name: Transfer the synthetic fixture without its key
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cross-host-fixture-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cross-host-fixture/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Transfer the disposable fixture key separately
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cross-host-synthetic-key-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cross-host-synthetic-key/synthetic-fixture-key.bin
+          if-no-files-found: error
+          retention-days: 30
+      - name: Preserve the exact checked-out Git history
+        if: ${{ always() && steps.checkout.outcome == 'success' }}
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/release-qa"
+          test "$(git rev-parse --is-shallow-repository)" = false
+          git bundle create "$RUNNER_TEMP/release-qa/source-history.bundle" HEAD
+          git bundle verify "$RUNNER_TEMP/release-qa/source-history.bundle"
+          git rev-parse HEAD > "$RUNNER_TEMP/release-qa/source-commit.txt"
+          git rev-parse 'HEAD^{tree}' > "$RUNNER_TEMP/release-qa/source-tree.txt"
+          test "$(git bundle list-heads "$RUNNER_TEMP/release-qa/source-history.bundle" HEAD)" = "$(git rev-parse HEAD) HEAD"
+          (cd "$RUNNER_TEMP/release-qa" && sha256sum source-history.bundle > source-history.sha256)
+      - name: Retain measured results and built wheel
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-qa-python-${{ matrix.python-version }}
+          path: ${{ runner.temp }}/release-qa/
+          if-no-files-found: warn
+          retention-days: 30
+
+  cross-host-recovery:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # No source checkout: recovery uses only the producer's transferred wheel,
+      # script, encrypted synthetic backup and separately downloaded fixture key.
+      - name: Install Python on the recovery host
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Retrieve the exact run's synthetic fixture
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: cross-host-fixture-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cross-host-input
+          digest-mismatch: error
+      - name: Retrieve the separate disposable fixture key
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: cross-host-synthetic-key-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cross-host-key-input
+          digest-mismatch: error
+      - name: Verify transferred files and install the exact producer wheel
+        working-directory: ${{ runner.temp }}/cross-host-input
+        shell: bash
+        run: |
+          sha256sum --check SHA256SUMS.txt
+          python -m venv "$RUNNER_TEMP/cross-host-consumer-venv"
+          "$RUNNER_TEMP/cross-host-consumer-venv/bin/python" -m pip install --disable-pip-version-check "cryptography==50.0.0"
+          wheels=("$RUNNER_TEMP"/cross-host-input/*.whl)
+          test "${#wheels[@]}" = 1
+          "$RUNNER_TEMP/cross-host-consumer-venv/bin/python" -m pip install --no-index --no-deps "${wheels[0]}"
+      - name: Recover files, decisions and uncertain action on the independent host
+        shell: bash
+        run: |
+          "$RUNNER_TEMP/cross-host-consumer-venv/bin/python" -I "$RUNNER_TEMP/cross-host-input/cross_host_recovery.py" recover \
+            --input "$RUNNER_TEMP/cross-host-input" \
+            --key-file "$RUNNER_TEMP/cross-host-key-input/synthetic-fixture-key.bin" \
+            --output "$RUNNER_TEMP/cross-host-recovery-results" \
+            --expected-commit "$GITHUB_SHA" \
+            --require-separate-job
+      - name: Retain independent recovery evidence without the synthetic key
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cross-host-recovery-report-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cross-host-recovery-results/*_report.json
+          if-no-files-found: warn
+          retention-days: 30

@@ -1,0 +1,46 @@
+{
+  "goal": "Maintain a verifiable public technical preview of Continuity Checkpoint CLI.",
+  "requirements": [
+    {
+      "id": "PUB-R1",
+      "text": "Publish only reviewed public source and evidence; exclude private data and private Git ancestry.",
+      "status": "active",
+      "superseded_by": null
+    },
+    {
+      "id": "PUB-R2",
+      "text": "Keep the session adapter restricted to authenticated private repositories and non-default batch branches.",
+      "status": "active",
+      "superseded_by": null
+    },
+    {
+      "id": "PUB-R3",
+      "text": "Tie release and pilot claims to exact inputs and completed verification.",
+      "status": "active",
+      "superseded_by": null
+    }
+  ],
+  "decisions": [
+    {
+      "id": "PUB-D1",
+      "text": "Publish as an all-rights-reserved technical preview; no general reuse license has been selected."
+    },
+    {
+      "id": "PUB-D2",
+      "text": "Use preview tag v0.2.1-preview.1 while retaining package runtime version0.2.1."
+    },
+    {
+      "id": "PUB-D3",
+      "text": "Run the controlled pilot only on reviewed, already-public scheduler source and synthetic state; leave the upstream repository unchanged."
+    }
+  ],
+  "next_steps": [
+    "Verify the exact public source revision and installed package in hosted CI.",
+    "Run and document the separate-project producer and recovery pilot.",
+    "Review public evidence and publish the preview after required gates pass."
+  ],
+  "unknowns": [
+    "Initial public release acceptance and pilot outcomes remain pending until linked execution evidence is published.",
+    "Unattended deployment, independent key custody and recovery after an actual hosted ChatGPT workspace loss are not established by this preview."
+  ]
+}

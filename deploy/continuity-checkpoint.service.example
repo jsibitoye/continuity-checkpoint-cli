@@ -1,0 +1,29 @@
+# Example systemd user unit. Replace both absolute paths before installing.
+# Validate on the intended host; this template does not enable a service itself.
+[Unit]
+Description=Continuity Checkpoint local capture
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=simple
+WorkingDirectory=%h
+ExecStart=/ABSOLUTE/PATH/TO/venv/bin/continuity-checkpoint watch --config /ABSOLUTE/PATH/TO/project.json
+Restart=on-failure
+RestartSec=10s
+TimeoutStopSec=120s
+KillSignal=SIGTERM
+KillMode=control-group
+UMask=0077
+NoNewPrivileges=yes
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=continuity-checkpoint
+
+# Optional only after host validation: user-unit PrivateTmp requires unprivileged
+# user/mount namespaces and changes visibility of /tmp and /var/tmp.
+# Do not enable it if the configured source/store lives in the host's /tmp.
+# PrivateTmp=yes
+
+[Install]
+WantedBy=default.target

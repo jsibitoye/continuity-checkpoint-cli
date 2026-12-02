@@ -162,11 +162,19 @@ def public_runtime(installed):
     return {key: value for key, value in installed.items() if key != "environment"}
 
 
-def fetch_bytes(url, limit=2 * 1024 * 1024):
+def fetch_bytes(url, limit=2 * 1024 * 1024, *, github_token=None):
+    api = "https://api.github.com/repos/" + PROJECT
+    is_pinned_api = url in (
+        api + "/git/commits/" + SOURCE_COMMIT,
+        api + "/git/trees/" + SOURCE_TREE + "?recursive=1",
+    )
     request = urllib.request.Request(url, headers={
         "User-Agent": "continuity-checkpoint-independent-project-pilot",
-        "Accept": "application/vnd.github+json" if "api.github.com" in url else "text/plain",
+        "Accept": "application/vnd.github+json" if is_pinned_api else "text/plain",
     })
+    if is_pinned_api and github_token:
+        # urllib does not copy this header into redirected requests.
+        request.add_unredirected_header("Authorization", "Bearer " + github_token)
     with urllib.request.urlopen(request, timeout=30) as response:
         data = response.read(limit + 1)
     require(len(data) <= limit, "Pinned source response exceeds the pilot limit")
@@ -193,12 +201,17 @@ def validate_source_manifest(manifest):
 
 def acquire_source(manifest, workspace):
     validate_source_manifest(manifest)
+    # Consume the explicit credential before any selected project subprocess runs.
+    github_token = os.environ.pop("CONTINUITY_PILOT_GITHUB_TOKEN", None)
     api = "https://api.github.com/repos/" + PROJECT
-    commit = json.loads(fetch_bytes(api + "/git/commits/" + SOURCE_COMMIT))
+    commit = json.loads(fetch_bytes(
+        api + "/git/commits/" + SOURCE_COMMIT, github_token=github_token))
     require(commit.get("sha") == SOURCE_COMMIT
             and commit.get("tree", {}).get("sha") == SOURCE_TREE,
             "GitHub source commit/tree readback did not match")
-    tree = json.loads(fetch_bytes(api + "/git/trees/" + SOURCE_TREE + "?recursive=1"))
+    tree = json.loads(fetch_bytes(
+        api + "/git/trees/" + SOURCE_TREE + "?recursive=1",
+        github_token=github_token))
     require(tree.get("sha") == SOURCE_TREE and tree.get("truncated") is False,
             "GitHub source tree readback is incomplete")
     remote = {entry["path"]: entry for entry in tree["tree"]}

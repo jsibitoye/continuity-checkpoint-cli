@@ -186,6 +186,8 @@ jobs:
           print(json.dumps({"verified_wheel": report["wheel"], "source": identity}, sort_keys=True))
           PY
       - name: Prepare the independent project pilot with the installed wheel
+        env:
+          CONTINUITY_PILOT_GITHUB_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           python -m venv "$RUNNER_TEMP/pilot-producer-venv"

@@ -18,9 +18,17 @@ Read README.md, AGENTS.md, CONTINUATION_STATE.json and
   passed all seven required gate/assembly jobs. Branch publication was skipped.
   The independent project was restored on a separately assigned runner.
 
-The batch containing this document preserves those results and adds permanent
-per-file recovery evidence to release assembly. It must receive its own exact
-commit checks; older results must not be presented as results of a newer commit.
+The final preview release was published at `13da99d1a6a66197bcaab085ff48f93d585d3f60`.
+[Release run46672242240](https://github.com/jsibitoye/continuity-checkpoint-cli/actions/runs/46672242240)
+passed all eight jobs, including the publisher. Six uploaded assets were
+confirmed by provider readback. Permanent evidence includes per-file recovery
+hashes and permission modes. Later documentation batches do not change the
+release identity or turn those results into certification of newer runtime code.
+
+The December 2 [public review dossier](docs/review/README.md) supplies a focused
+incident report, screenshot transcription, evidence-status matrix and technical
+contribution. It does not claim a recovered HAR, complete original transcript,
+controlled reproduction of the hosted incident, or upstream acceptance.
 
 ## Reconcile release state before acting
 

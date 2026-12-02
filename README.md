@@ -13,6 +13,13 @@ independent utility. It does not modify hosted ChatGPT or recover uncaptured con
 [read the measured result](docs/PILOT_REPORT.md). The release assets have their own
 exact-commit verification manifest and checksums.
 
+## Technical contribution and incident evidence
+
+[Read the public review dossier](docs/review/README.md) for the proposed
+continuation contract, retained incident observation, requested-evidence status
+and attribution request. The dossier distinguishes the hosted incident report
+from this independent utility's measured recovery results.
+
 ## What it preserves
 
 - Selected file bytes and permission bits, verified before restoration.

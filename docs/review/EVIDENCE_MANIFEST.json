@@ -1,0 +1,186 @@
+{
+  "schema": "continuity-checkpoint-public-review-evidence-v1",
+  "prepared_on": "2026-12-02",
+  "author": "Joshua Seyi Ibitoye",
+  "github_author": "jsibitoye",
+  "purpose": "Technical contribution review and qualified incident evidence",
+  "documentation_base_commit": "13da99d1a6a66197bcaab085ff48f93d585d3f60",
+  "runtime_changed": false,
+  "public_documents": [
+    {
+      "path": "CONTINUATION_STATE.json",
+      "encoding": "UTF-8",
+      "sha256": "3887f73c31064f6109c6f371469005e2273554b70a9d29edf5399bf703f0cfac",
+      "size_bytes": 3620
+    },
+    {
+      "path": "CONTINUE_HERE.md",
+      "encoding": "UTF-8",
+      "sha256": "0e0afe87997715ba4012db1bbce7867f472bc684d2c512ea5cc9c630123c1062",
+      "size_bytes": 3189
+    },
+    {
+      "path": "docs/review/INCIDENT_REPORT.md",
+      "encoding": "UTF-8",
+      "sha256": "4741e421298d061fe4f245cc2fd11bfa318ea3ec6b7c73ca655263f40d6ea116",
+      "size_bytes": 4690
+    },
+    {
+      "path": "docs/review/README.md",
+      "encoding": "UTF-8",
+      "sha256": "a6033236b1b1daba575dec695daf9cf9de61edb978396c72a25124e2e627ac56",
+      "size_bytes": 3959
+    },
+    {
+      "path": "docs/review/REQUESTED_EVIDENCE.md",
+      "encoding": "UTF-8",
+      "sha256": "9abf1e1561baff644915db77c83efd29bc28a04a22d997be1d3e7fcf8101d863",
+      "size_bytes": 4950
+    },
+    {
+      "path": "docs/review/SCREENSHOT_TRANSCRIPTION.md",
+      "encoding": "UTF-8",
+      "sha256": "e2d41aa8b92a680cfb1b6e5d9b2c7301f6b08c96c70767fd18a4f85834f32eaf",
+      "size_bytes": 1689
+    },
+    {
+      "path": "docs/review/TECHNICAL_CONTRIBUTION.md",
+      "encoding": "UTF-8",
+      "sha256": "7b3474b20eec67e8f024863d50ce0a231bbd7ed309851064c503137eb3bc3806",
+      "size_bytes": 7337
+    },
+    {
+      "path": "README.md",
+      "encoding": "UTF-8",
+      "sha256": "810bd37eac6ced3759a3f83ed2cf0d280def11c77c5dfef96d935c32ca2065e6",
+      "size_bytes": 7022
+    }
+  ],
+  "document_integrity_note": "Hashes cover the exact UTF-8 file bytes. This manifest excludes its own hash; its identity is fixed by the containing Git commit.",
+  "incident": {
+    "evidence_id": "INC-S1",
+    "kind": "retained screenshot of an assistant statement",
+    "original_filename": "IMG_4165.png",
+    "original_size_bytes": 685954,
+    "original_sha256": "70c3040582f5c72ef360b2ff5ce9f2f0a06ba7cee6696c8f8aa6e798e1ab3d75",
+    "identity_provenance": "retained submission receipt and original-attachment readback",
+    "original_disposition": "supplied privately to Support; not included in public repository",
+    "public_derivative": "docs/review/SCREENSHOT_TRANSCRIPTION.md",
+    "derivative_method": "text transcription checked against extracted text; line wrapping normalized; unrelated content omitted",
+    "reporting_window_utc": {
+      "start": "2026-11-30T10:31:03Z",
+      "end": "2026-11-30T10:41:07Z",
+      "meaning": "retained reporting window, not a measured file-disappearance interval"
+    },
+    "establishes": "visible assistant report, not independent filesystem verification or cause",
+    "complete_original_conversation_recovered": false,
+    "historical_client_versions_recovered": false,
+    "conversation_or_request_identifier_recovered": false,
+    "controlled_hosted_reproduction_completed": false
+  },
+  "har": {
+    "status": "not_recovered_from_reviewed_records",
+    "capture_included": false,
+    "scope": "accessible saved-file metadata/text, repository history, email attachment searches, Drive searches and the inspected original submission package",
+    "limits": [
+      "some archived binary contents remain uninspected",
+      "originating desktop browser not inspected",
+      "absence from searched records does not establish that no capture exists"
+    ],
+    "fresh_capture_completed": false
+  },
+  "release": {
+    "repository": "https://github.com/jsibitoye/continuity-checkpoint-cli",
+    "tag": "v0.2.1-preview.1",
+    "package_version": "0.2.1",
+    "source_commit": "13da99d1a6a66197bcaab085ff48f93d585d3f60",
+    "source_tree": "06a6f6c16a12629b9f1db7e956be91867b33bec6",
+    "url": "https://github.com/jsibitoye/continuity-checkpoint-cli/releases/tag/v0.2.1-preview.1",
+    "workflow": {
+      "id": 46672242240,
+      "attempt": 1,
+      "event": "release",
+      "conclusion": "success",
+      "jobs_succeeded": 8,
+      "url": "https://github.com/jsibitoye/continuity-checkpoint-cli/actions/runs/46672242240"
+    },
+    "verification_per_python_version": [
+      {
+        "python": "3.12.16",
+        "source_tests_passed": 153,
+        "bridge_tests_passed": 26,
+        "installed_release_checks_passed": 51
+      },
+      {
+        "python": "3.13.18",
+        "source_tests_passed": 153,
+        "bridge_tests_passed": 26,
+        "installed_release_checks_passed": 51
+      },
+      {
+        "python": "3.14.10",
+        "source_tests_passed": 153,
+        "bridge_tests_passed": 26,
+        "installed_release_checks_passed": 51
+      }
+    ],
+    "asset_readback_date": "2026-12-02",
+    "assets": [
+      {
+        "name": "continuity-checkpoint-v0.2.1-preview.1-evidence.zip",
+        "asset_id": 817877884,
+        "size_bytes": 53689,
+        "sha256": "59bd840772454207e621cf951fc29c0646fe332ac753795b291f812a87ecb615",
+        "state": "uploaded",
+        "url": "https://github.com/jsibitoye/continuity-checkpoint-cli/releases/download/v0.2.1-preview.1/continuity-checkpoint-v0.2.1-preview.1-evidence.zip"
+      },
+      {
+        "name": "continuity-checkpoint-v0.2.1-preview.1-public-history.bundle",
+        "asset_id": 817877976,
+        "size_bytes": 236775,
+        "sha256": "3869c3025ab44507ad3f4af57f3fc22ba2d4261e33c76eeef06df13f130bf07a",
+        "state": "uploaded",
+        "url": "https://github.com/jsibitoye/continuity-checkpoint-cli/releases/download/v0.2.1-preview.1/continuity-checkpoint-v0.2.1-preview.1-public-history.bundle"
+      },
+      {
+        "name": "continuity-checkpoint-v0.2.1-preview.1-source.zip",
+        "asset_id": 817878062,
+        "size_bytes": 245274,
+        "sha256": "c1303137aeaa7279c0a74b128c63c8e5ed3882605ad4629cb31335221d1f6f82",
+        "state": "uploaded",
+        "url": "https://github.com/jsibitoye/continuity-checkpoint-cli/releases/download/v0.2.1-preview.1/continuity-checkpoint-v0.2.1-preview.1-source.zip"
+      },
+      {
+        "name": "continuity_checkpoint-0.2.1-py3-none-any.whl",
+        "asset_id": 817878140,
+        "size_bytes": 64645,
+        "sha256": "4f3ef607a734929ef2f665bec8033ef7a9d6aace8caddd46e325b307b5db7570",
+        "state": "uploaded",
+        "url": "https://github.com/jsibitoye/continuity-checkpoint-cli/releases/download/v0.2.1-preview.1/continuity_checkpoint-0.2.1-py3-none-any.whl"
+      },
+      {
+        "name": "PUBLIC_RELEASE_MANIFEST.json",
+        "asset_id": 817877726,
+        "size_bytes": 15108,
+        "sha256": "82a877e8870fd847d2b8d49679073fe24e93e44aed2de0f890f840c5f0605dd3",
+        "state": "uploaded",
+        "url": "https://github.com/jsibitoye/continuity-checkpoint-cli/releases/download/v0.2.1-preview.1/PUBLIC_RELEASE_MANIFEST.json"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "asset_id": 817877810,
+        "size_bytes": 567,
+        "sha256": "79b5a21088f8c3c140d8d5a44e056c8044a1491a15e51bb86367ecf53ec528c6",
+        "state": "uploaded",
+        "url": "https://github.com/jsibitoye/continuity-checkpoint-cli/releases/download/v0.2.1-preview.1/SHA256SUMS.txt"
+      }
+    ],
+    "limits": "Independent utility verification; not a reproduced hosted incident, production adoption or OpenAI acceptance."
+  },
+  "contribution": {
+    "proposal_url": "https://github.com/openai/codex/issues/55485#issuecomment-7311969850",
+    "classification": "submitted recovery-contract proposal and synthetic acceptance fixture",
+    "upstream_acceptance_established": false,
+    "attribution_request": "Acknowledge Joshua Seyi Ibitoye / jsibitoye if this work is used or informs an improvement."
+  }
+}

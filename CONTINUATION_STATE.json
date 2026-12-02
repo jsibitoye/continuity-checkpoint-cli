@@ -24,6 +24,12 @@
       "text": "Retain explicit per-file recovery hashes and modes with normalized reports and authenticated runner evidence in permanent release assets.",
       "status": "active",
       "superseded_by": null
+    },
+    {
+      "id": "PUB-R5",
+      "text": "Keep incident observations, independent utility tests and proposed future diagnostics distinct; publish only reviewed and minimized evidence with qualified provenance.",
+      "status": "active",
+      "superseded_by": null
     }
   ],
   "decisions": [
@@ -42,15 +48,26 @@
     {
       "id": "PUB-D4",
       "text": "The independent scheduler pilot passed at public commit1d255a5b6cfd8080294e08ff132702ee68cb5ac6 in run46668619250; keep this evidence distinct from later exact-commit release runs."
+    },
+    {
+      "id": "PUB-D5",
+      "text": "The preview release at13da99d1a6a66197bcaab085ff48f93d585d3f60 passed release run46672242240 and has six verified uploaded assets. Preserve the tag and assets unchanged."
+    },
+    {
+      "id": "PUB-D6",
+      "text": "Publish the December2 incident-and-contribution dossier as a documentation batch; keep the original screenshot, full conversation exports and unreviewed raw diagnostics private."
     }
   ],
   "next_steps": [
-    "Read the actual preview tag, release assets and confirmation receipt before attempting any publication.",
-    "Complete any unconfirmed release gate using its exact current source revision; do not repeat confirmed effects.",
-    "Collect reproducible external feedback; preserve the rights holder's choice of any future broad reuse license."
+    "Reconcile current main, tag and release readback before making further changes; do not repeat confirmed publication.",
+    "Collect actual technical-review feedback and preserve contributor attribution without claiming acceptance or adoption.",
+    "If a fresh incident can be observed safely, record the real client environment, sequence, timestamps and reviewed network evidence; keep historical unknowns explicit.",
+    "Keep any future broad reuse license as the rights holder's decision."
   ],
   "unknowns": [
-    "Actual release availability must be established from current tag, workflow and asset readback; a checked-in plan alone is insufficient.",
+    "Historical incident root cause, exact failure time, original client versions and original conversation identifiers are not established by the reviewed evidence.",
+    "No verified historical HAR or complete original conversation has been recovered; binary archive inspection remains incomplete.",
+    "Fresh hosted-incident reproduction and requested browser troubleshooting have not been performed for the December2 dossier.",
     "Unattended deployment, independent key custody, actual external adoption and recovery after an actual hosted ChatGPT workspace loss are not established.",
     "A broad reuse license and upstream OpenAI acceptance have not been established."
   ]

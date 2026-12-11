@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "kind": "independent-notification-routing-reference-verification",
+  "contributor": "Joshua Seyi Ibitoye (jsibitoye)",
+  "assistance": "Developed and reviewed with ChatGPT assistance",
+  "recorded_at_utc": "2026-12-11T22:01:38.596883+00:00",
+  "verification": {
+    "command": "node --test tests/router.test.mjs",
+    "runtime": "v24.24.0",
+    "platform": "Linux",
+    "exit_code": 0,
+    "tests": 38,
+    "passed": 38,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "log": "TEST_RESULTS.txt"
+  },
+  "input_and_evidence_files": [
+    {
+      "path": "README.md",
+      "size_bytes": 4077,
+      "sha256": "2d7bfa0727af0d7afcf3d9fb092861376eb0a733dd855ba1c5246bc91662cd3b"
+    },
+    {
+      "path": "ENGINEERING_NOTE.md",
+      "size_bytes": 13764,
+      "sha256": "f1cc35766ca076ef4b8935f827a914d0b2b84ed9ad8b5f9b4048f341e037fe7c"
+    },
+    {
+      "path": "API.md",
+      "size_bytes": 11817,
+      "sha256": "166a9ff4c8d05734e2857981c985ab84f1251de7765b0e6de184f63fbd6acd98"
+    },
+    {
+      "path": "router.mjs",
+      "size_bytes": 14201,
+      "sha256": "0f8c1306aeee2b641e865fde1c2091e2be9688f64389bf286cd91c538d740664"
+    },
+    {
+      "path": "tests/router.test.mjs",
+      "size_bytes": 16489,
+      "sha256": "d19b5f65291acbbc9c7f3808e7018c4dbee4a6fc6613f1f336a2fbaaefc73437"
+    },
+    {
+      "path": "TEST_RESULTS.txt",
+      "size_bytes": 3449,
+      "sha256": "5c167f845610e8442f4f5ecde82f31ba73940f5e383ab0f6890cf732b591c8bd"
+    }
+  ],
+  "public_source_inspection": {
+    "repository": "openai/codex",
+    "commit": "24f95b8ce11b58453b2fc93c0c27e16b8a881034",
+    "native_ChatGPT_iOS_source_available_in_examined_tree": false
+  },
+  "publication_context": {
+    "repository": "jsibitoye/continuity-checkpoint-cli",
+    "base_commit": "a061ac81531ae43f2855d289ac6407c55fd6dd61",
+    "path": "docs/review/notification-routing",
+    "scope": "New separate reference material; no continuity runtime or release change"
+  },
+  "limits": [
+    "Tests execute independent JavaScript with synthetic data, not ChatGPT or iOS.",
+    "No actual APNs payload, native navigation trace, or production integration was inspected.",
+    "The commit guard requires atomic use at the native UI mutation boundary; no native adapter is included.",
+    "Pending state and tokens are scoped to one coordinator lifetime; no persistence, bounded deduplication retention, or production authorization implementation is provided.",
+    "No upstream acceptance, deployment, recognition, or product fix is established."
+  ],
+  "rights": "Existing repository LICENSE remains unchanged; no open-source or general reuse license is granted."
+}

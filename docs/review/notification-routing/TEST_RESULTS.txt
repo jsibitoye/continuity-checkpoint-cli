@@ -1,0 +1,46 @@
+✔ warm app opens the exact notified run and message rather than the restored chat (3.896709ms)
+✔ cold-start intent is retained for initialization order open -> session -> ready (0.609639ms)
+✔ cold-start intent is retained for initialization order open -> ready -> session (0.518127ms)
+✔ cold-start intent is retained for initialization order session -> open -> ready (0.576456ms)
+✔ cold-start intent is retained for initialization order session -> ready -> open (0.400839ms)
+✔ cold-start intent is retained for initialization order ready -> open -> session (0.469052ms)
+✔ cold-start intent is retained for initialization order ready -> session -> open (1.34735ms)
+✔ restoration cannot replace a notification waiting for initialization (0.235669ms)
+✔ restoration cannot overwrite a pending or displayed notification target (0.569215ms)
+✔ duplicate callbacks for one activation dispatch only once (0.432158ms)
+✔ later deliberate retap of the same notification is allowed with a new activation ID (0.6056ms)
+✔ newest explicit selection wins when older resolution finishes late (0.567472ms)
+✔ a delayed duplicate of an older activation cannot supersede a newer selection (0.406047ms)
+✔ an obsolete presentation acknowledgment cannot complete the newer notification (0.561782ms)
+✔ a historical run retains its original target when a task has moved chats (0.326573ms)
+✔ a resolver returning a different run is rejected rather than substituted (0.371905ms)
+✔ resolver cannot cross the selected accountId (0.269434ms)
+✔ resolver cannot cross the selected workspaceId (0.192039ms)
+✔ wrong account waits and only resolves after an explicit matching session (0.353612ms)
+✔ session change invalidates old work and clears old visible content (0.467183ms)
+✔ temporarily losing UI readiness retains intent and invalidates old callbacks (0.752276ms)
+✔ temporary failure offers an explicit error and a fresh-token retry (0.447522ms)
+✔ unavailable target yields a visible failure without a fallback conversation (0.317002ms)
+✔ displaying only the correct conversation without the notified message is not success (0.280115ms)
+✔ a missing result message identifier is a resolver failure (0.247566ms)
+✔ manual user navigation cancels obsolete notification work (0.291152ms)
+✔ dismissals and foreground deliveries do not navigate (1.510231ms)
+✔ malformed open produces a useful error and supersedes older in-flight intent (0.306077ms)
+✔ repeated readiness and session signals do not redispatch an active resolution (0.170336ms)
+✔ duplicate display acknowledgments are idempotent (0.197909ms)
+✔ commit guard rejects restoration deferred until after a selected result is shown (0.332543ms)
+✔ commit guard prevents a deferred clear from erasing the confirmed target (0.208348ms)
+✔ commit guard invalidates a delayed error when retry succeeds (0.217583ms)
+✔ commit guard prioritizes the error view over a same-batch clear (0.14282ms)
+✔ commit guard rejects an obsolete presentation before it mutates the view (0.128079ms)
+✔ commit guard invalidates presentation on manual navigation and readiness loss (0.207981ms)
+✔ no-op lifecycle and duplicate callback events do not invalidate a valid presentation (0.183706ms)
+✔ commit guard rejects malformed or nonvisual effects (0.098238ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 179.769766
